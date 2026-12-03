@@ -19,6 +19,7 @@ neuroforge/
 ├── Cargo.toml
 ├── README.md
 ├── LICENSE
+├── xtask/
 └── crates/
     ├── autograd/
     │   ├── Cargo.toml
@@ -49,11 +50,13 @@ Check or test an individual package with `cargo check -p autograd` or `cargo tes
 
 ## Development
 
+Run the build, formatting check, Clippy, and tests from the workspace root.
+
 ```bash
-cargo fmt --all -- --check
-cargo clippy --workspace --all-targets -- -D warnings
-cargo test --workspace
+cargo xtask checks
 ```
+
+The Cargo alias selects the `xtask` package. [Alias configuration](.cargo/config.toml)
 
 The root manifest defines a virtual Cargo workspace with shared package metadata and a common build directory. Cargo generates the shared lockfile on the first build. Packages are initially independent; dependencies between them will be introduced when their interfaces and existing implementations have been reviewed.
 

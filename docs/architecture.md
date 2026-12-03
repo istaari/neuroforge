@@ -30,7 +30,7 @@ C4Context
 
 ## 4. Solution strategy
 
-Use one Cargo workspace to build the three packages. Each package has its own manifest and source directory. The root manifest supplies common package metadata. Cargo uses one lockfile for the workspace. [Workspace manifest](../Cargo.toml), [Lockfile](../Cargo.lock)
+Use one Cargo workspace to build the three library packages and the `xtask` development tool. Each package has its own manifest and source directory. The root manifest supplies common package metadata. Cargo uses one lockfile for the workspace. [Workspace manifest](../Cargo.toml), [Lockfile](../Cargo.lock)
 
 In the target design, `minigpt` saves a training checkpoint so it can resume training. A model export supplies the configuration and weights that `infer` loads. Cargo dependency choices remain open.
 
@@ -168,8 +168,8 @@ flowchart LR
 ### Local test run
 
 1. The developer runs `cargo test --workspace` from the workspace root.
-2. Cargo builds and runs the test harness for each library. It also checks the library documentation for examples to test.
-3. Cargo reports zero tests across the three libraries.
+2. Cargo runs the package test harnesses. It also checks the library documentation for examples to test.
+3. Cargo reports the `xtask` test results. The three libraries each report zero tests.
 
 ### Target training and export
 
@@ -196,7 +196,7 @@ The target design includes CPU and GPU execution in `infer`. Backend APIs and de
 - **Input checks and errors.** Validate untrusted input where it enters the system. Report errors that affect the result. [Engineering guidelines](../AGENTS.md#reliability-and-security)
 - **Model files.** `minigpt` saves checkpoints that allow it to resume training. For inference, `minigpt` exports configuration and weights that `infer` can load.
 - **Tokenizer compatibility.** For a given model, training and inference must agree on the vocabulary, token IDs, and special tokens.
-- **Verification.** Use `cargo fmt --all -- --check`, `cargo clippy --workspace --all-targets -- -D warnings`, and `cargo test --workspace` to check the workspace. [Development commands](../README.md#development)
+- **Verification.** Use `cargo xtask checks` to build, check formatting, run Clippy, and test the workspace. [Development commands](../README.md#development)
 
 ## 9. Architecture decisions
 

@@ -24,9 +24,10 @@ A developer can train a small GPT model, save and resume training, and generate 
 
 **Done when** The first model, package interfaces, and file formats have a written contract.
 
-- [ ] **Task 1** Review the original projects for code and tests to reuse. Record the source revision and license for code selected for reuse. Use the workspace scaffold for packages with unavailable source. [autograd](../../crates/autograd/README.md#status), [minigpt](../../crates/minigpt/README.md#status), [infer](../../crates/infer/README.md#status)
+- [x] **Task 1** Review the original projects for code and tests to reuse. Record the source revision and license for code selected for reuse. Use the workspace scaffold for packages with unavailable source. [autograd](../../crates/autograd/README.md#status), [minigpt](../../crates/minigpt/README.md#status), [infer](../../crates/infer/README.md#status)
   - **Depends on** None.
   - **Verify** The review gives a source status and an implementation approach for each package.
+  - **Result** The original repositories for `autograd`, `minigpt`, and `infer` were unavailable. Build each package from its existing workspace scaffold.
 - [ ] **Task 2** Define the interfaces for the first CPU model. Record the supported model settings, tensor operations, tokenizer contract, and how `infer` will execute the model. Record the Cargo dependencies that these interfaces need.
   - **Depends on** Task 1.
   - **Verify** Trace one training step and one inference step through the proposed interfaces. Check that the package dependency graph has no cycles.
@@ -161,8 +162,5 @@ All task checks and acceptance checks pass. Update the README and package docs w
 Run the workspace checks on Rust 1.99.1 or later.
 
 ```sh
-cargo build --workspace
-cargo fmt --all -- --check
-cargo clippy --workspace --all-targets -- -D warnings
-cargo test --workspace
+cargo xtask checks
 ```

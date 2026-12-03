@@ -3,6 +3,7 @@ members = [
     "crates/autograd",
     "crates/minigpt",
     "crates/infer",
+    "xtask",
 ]
 resolver = "3"
 
